@@ -52,7 +52,7 @@ export default function ChatbotPage() {
 
     try {
       dispatch(setLoading(true));
-      const response = await chatService.sendMessage(userMessage, currentSessionId);
+      const response = await chatService.sendMessage(currentSessionId, userMessage);
 
       dispatch(addMessage({
         id: uuidv4(),
