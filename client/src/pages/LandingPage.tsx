@@ -117,7 +117,7 @@ export const LandingPage: React.FC = () => {
               {
                 name: 'Priya',
                 role: 'Caregiver',
-                quote: 'I can now monitor my father's health remotely. Peace of mind!',
+                quote: "I can now monitor my father's health remotely. Peace of mind!",
               },
             ].map((testimonial, idx) => (
               <div key={idx} className="bg-white rounded-xl p-6 shadow-sm">

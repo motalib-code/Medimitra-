@@ -1,8 +1,8 @@
 import React from 'react';
 import { Outlet, Link, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
-import { RootState } from '../store';
-import { logout } from '../store/authSlice';
+import { RootState } from '../../store';
+import { logout } from '../../store/authSlice';
 import { LogOut, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 

@@ -1,118 +1,193 @@
-# MediMitra - AI-Powered Health Companion
+# 🏥 MediMitra — AI-Powered Health Companion
 
-A complete, production-ready web application for AI-powered health management with medication reminders, symptom tracking, emotional support, and caregiver portal.
+> Your Health Companion, Always There For You
 
-## 🎯 Features
+MediMitra is a comprehensive, production-ready web application that serves as an AI-powered health companion. It helps patients manage medications, track symptoms, monitor emotional wellness, and stay connected with caregivers — all between doctor visits.
 
-### Patient Features
-- 💬 **AI Chat Companion** - 24/7 personalized health guidance via Anthropic Claude with crisis detection
-- 💊 **Medication Management** - Add medications, set reminders, track adherence with streaks
-- 📋 **Symptom Tracking** - Log symptoms, view trends, export PDF reports
-- 🧘 **Wellness Check-ins** - Daily emotional wellness tracking with AI responses
-- 📊 **Dashboard** - Real-time health overview with adherence calendar
-- 🚨 **Crisis Detection** - Emergency/crisis keyword detection with immediate resources
-- 📱 **Mobile Optimized** - Fully responsive design for all devices
+## ✨ Features
 
-### Caregiver Features
-- 👥 **Patient Monitoring** - Monitor linked patients' health metrics and adherence
-- 🔔 **Smart Alerts** - Get notified on missed doses, low mood, or health concerns
-- 📈 **Adherence Reports** - View medication adherence trends
-- 📧 **Health Summaries** - Daily digest of patient updates
+### 🤖 AI Chatbot
+- Powered by Anthropic Claude API (claude-sonnet-4-20250514)
+- Context-aware health conversations with user profile integration
+- Multi-tier crisis detection (Tier 1-3) with automatic emergency escalation
+- Emergency keyword scanning on every message
+- Medical disclaimer on all health information responses
 
-### Security & Compliance
-- 🔐 JWT Authentication with refresh token rotation
-- 🔑 MFA (mandatory for caregivers)
-- 🛡️ DPDPA 2023 compliant
-- 🔒 Encrypted health data storage
+### 💊 Medication Management
+- Add, edit, pause, and resume medications
+- Drug name autocomplete via OpenFDA
+- Customizable reminder schedules with push notifications
+- Adherence calendar heatmap (30-day view)
+- Streak tracking with gamification
 
-## Tech Stack
+### 📋 Symptom Tracking
+- Condition-specific symptom questionnaires (Diabetes, Hypertension, COPD, etc.)
+- Severity slider (1-10) with color-coded indicators
+- 7-day and 30-day trend charts (Recharts)
+- PDF health report export with charts
+- Worsening trend alerts
 
-### Frontend
-- React 18 + TypeScript
-- Redux Toolkit for state management
-- Tailwind CSS + Lucide React icons
-- Recharts for data visualization
-- React Router v6
-- Vite for fast builds
-- axios + React Hot Toast
+### 🧘 Emotional Wellness
+- Daily mood check-in with 5-emoji scale
+- AI-generated personalized mood responses
+- 5 interactive wellness activities:
+  - Box Breathing (animated circle)
+  - Body Scan Relaxation
+  - Gratitude Reflection
+  - Gentle Movement Guide
+  - Hydration Tracker
 
-### Backend
-- Node.js + Express.js
-- PostgreSQL 15+ database
-- Redis 7+ for caching/sessions
-- JWT authentication with MFA support
-- Anthropic Claude AI integration
-- Firebase Cloud Messaging
-- Anthropic Claude API integration
-- Node-cron for scheduling
-- Firebase Cloud Messaging (FCM)
+### 👨‍⚕️ Caregiver Portal
+- MFA-secured caregiver accounts
+- Patient health summary dashboard
+- Real-time alert feed (missed doses, crisis events, low mood)
+- Care script configuration
 
-## Getting Started
+### 📊 Dashboard
+- Personalized greeting with AI wellness summary
+- Today's adherence progress ring
+- Streak counter
+- Upcoming medication reminders
+- Quick action buttons
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Frontend | React.js + TypeScript |
+| Styling | Tailwind CSS |
+| State Management | Redux Toolkit |
+| Routing | React Router v6 |
+| Charts | Recharts |
+| Backend | Node.js + Express.js |
+| Database | PostgreSQL 15 |
+| Caching | Redis 7 |
+| AI | Anthropic Claude API |
+| Auth | JWT + bcrypt + TOTP MFA |
+| Notifications | Firebase Cloud Messaging |
+| Email | Nodemailer + SendGrid |
+| PDF Export | jsPDF + html2canvas |
+
+## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js 18+
-- PostgreSQL 14+
-- Redis 7+
-- Docker (optional)
+- Node.js v18+
+- PostgreSQL 15
+- Redis 7
+- Docker (optional, recommended)
 
-### Installation
-
-1. Clone and setup:
+### Using Docker (Recommended)
 ```bash
-git clone <repo>
-cd medimitra
-npm install
+# Clone and start
+git clone https://github.com/motalib-code/Medimitra-.git
+cd Medimitra-
+
+# Start all services
+docker-compose up -d
+
+# App available at:
+# Frontend: http://localhost:3000
+# Backend:  http://localhost:5000
+# Health:   http://localhost:5000/health
+```
+
+### Manual Setup
+```bash
+# 1. Install dependencies
 cd client && npm install
 cd ../server && npm install
-```
 
-2. Configure environment:
-```bash
+# 2. Set up environment
 cp .env.example .env
 # Edit .env with your credentials
-```
 
-3. Start services:
-```bash
-# Option 1: Docker
-docker-compose up
+# 3. Start PostgreSQL and Redis
+# (ensure they are running locally)
 
-# Option 2: Manual
-# Terminal 1: PostgreSQL & Redis
-# Terminal 2: Server
+# 4. Start the server
 cd server && npm run dev
 
-# Terminal 3: Client
+# 5. Start the client (new terminal)
 cd client && npm run dev
 ```
 
-## Documentation
+## 📁 Project Structure
 
-- [API Documentation](./docs/API.md)
-- [Database Schema](./docs/SCHEMA.md)
-- [Deployment Guide](./docs/DEPLOYMENT.md)
+```
+medimitra/
+├── client/                    # React frontend
+│   ├── src/
+│   │   ├── components/        # Reusable UI components
+│   │   │   ├── layout/        # Navbar, Sidebar, Layout
+│   │   │   ├── chatbot/       # Chat UI components
+│   │   │   ├── medications/   # Medication cards, forms
+│   │   │   ├── symptoms/      # Symptom logging, charts
+│   │   │   ├── emotional/     # Mood check-in, wellness
+│   │   │   ├── dashboard/     # Dashboard widgets
+│   │   │   ├── caregiver/     # Caregiver portal
+│   │   │   └── onboarding/    # 5-step onboarding wizard
+│   │   ├── pages/             # Route-level page components
+│   │   ├── store/             # Redux Toolkit slices
+│   │   ├── hooks/             # Custom React hooks
+│   │   ├── services/          # API service layer
+│   │   ├── utils/             # Crisis keywords, formatters
+│   │   └── types/             # TypeScript definitions
+│   └── tailwind.config.ts
+│
+├── server/                    # Express.js backend
+│   ├── src/
+│   │   ├── config/            # DB, Redis, Firebase config
+│   │   ├── routes/            # API route handlers
+│   │   ├── services/          # Business logic services
+│   │   ├── middleware/        # Auth, rate limit, safety
+│   │   ├── models/            # Database models
+│   │   ├── prompts/           # AI system prompts
+│   │   └── utils/             # Logger, keywords
+│   └── package.json
+│
+├── .env.example
+├── docker-compose.yml
+└── README.md
+```
 
-## Security
+## 🔐 Security
 
-- JWT + Refresh Token rotation
-- MFA mandatory for caregivers (TOTP)
-- Rate limiting on all endpoints
-- Input validation & sanitization
-- HTTPS enforced in production
-- PII encryption in database
-- DPDPA 2023 compliant
+- JWT with 15-min access tokens + 7-day refresh token rotation
+- bcrypt (cost factor 12) password hashing
+- TOTP MFA mandatory for caregiver accounts
+- Rate limiting (login: 5/15min, chat: 50/hour)
+- Input sanitization and parameterized SQL queries
+- CORS, Helmet, and HSTS headers
+- No API keys exposed in frontend code
 
-## Crisis Support
+## ♿ Accessibility (WCAG 2.1 AA)
 
-The app detects emergency/crisis keywords and immediately provides resources:
-- Emergency Hotline: 112
-- iCall Crisis: 9152987821
-- Vandrevala Foundation: 1860-2662-345
+- Configurable font size (16px → 24px)
+- High contrast mode toggle
+- Keyboard navigation for all interactive elements
+- Visible focus indicators
+- Meaningful alt text on all images
+- Color + icon + text for all differentiators
 
-## License
+## 📱 Responsive Design
 
-Proprietary - MediMitra Health Technologies
+- Mobile-first breakpoints: 320px / 768px / 1280px
+- Bottom tab bar navigation on mobile
+- Touch-friendly tap targets
+- Proper form scrolling on small screens
 
-## Support
+## 🇮🇳 DPDPA 2023 Compliance
 
-For issues, contact: support@medimitra.in
+- Data export (JSON) for users
+- 30-day account deletion window
+- Consent management for AI model improvement
+- Data residency in AWS ap-south-1 (Mumbai)
+- Medical disclaimer on every health response
+
+## 📄 License
+
+© 2025 MediMitra Health Technologies. All rights reserved.
+
+---
+
+*Built with ❤️ for better health outcomes between doctor visits.*

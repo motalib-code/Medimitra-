@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Send, Loader } from 'lucide-react';
-import { useChat } from '../hooks/useChat';
-import { isEmergency, detectCrisisLevel, EMERGENCY_HELPLINES } from '../utils/emergencyKeywords';
+import { useChat } from '../../hooks/useChat';
+import { isEmergency, detectCrisisLevel, EMERGENCY_HELPLINES } from '../../utils/emergencyKeywords';
 
 export const ChatWindow: React.FC = () => {
   const { messages, currentSessionId, isLoading, sendMessage } = useChat();
@@ -48,7 +48,7 @@ export const ChatWindow: React.FC = () => {
             </p>
             <p className="text-xs mb-2">Please reach out for immediate support:</p>
             <div className="text-xs space-y-1">
-              {Object.entries(EMERGENCY_HELPLINES).map(([key, helpline]) => (
+              {Object.entries(EMERGENCY_HELPLINES).map(([key, helpline]: [string, any]) => (
                 <p key={key}>
                   <strong>{helpline.name}:</strong> {helpline.number}
                 </p>

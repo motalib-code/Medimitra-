@@ -1,9 +1,7 @@
 version: '3.8'
-
 services:
   postgres:
-    image: postgres:15-alpine
-    container_name: medimitra-postgres
+    image: postgres:15
     environment:
       POSTGRES_DB: medimitra
       POSTGRES_USER: medimitra_user
@@ -13,19 +11,15 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U medimitra_user"]
+      test: ["CMD-SHELL", "pg_isready -U medimitra_user -d medimitra"]
       interval: 10s
       timeout: 5s
       retries: 5
-    networks:
-      - medimitra-network
 
   redis:
     image: redis:7-alpine
-    container_name: medimitra-redis
     ports:
       - "6379:6379"
-    command: redis-server --appendonly yes
     volumes:
       - redis_data:/data
     healthcheck:
@@ -33,54 +27,41 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
-    networks:
-      - medimitra-network
 
   server:
-    build:
-      context: ./server
-      dockerfile: Dockerfile
-    container_name: medimitra-server
+    build: ./server
     ports:
       - "5000:5000"
     environment:
-      NODE_ENV: production
-      PORT: 5000
-      DATABASE_URL: postgresql://medimitra_user:medimitra_pass@postgres:5432/medimitra
-      REDIS_URL: redis://redis:6379
-      JWT_SECRET: ${JWT_SECRET:-your-super-secret-jwt-key-change-in-production}
-      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-your-refresh-secret-change-in-production}
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      - DATABASE_URL=postgresql://medimitra_user:medimitra_pass@postgres:5432/medimitra
+      - REDIS_URL=redis://redis:6379
+      - NODE_ENV=development
+      - PORT=5000
+      - JWT_SECRET=dev-jwt-secret-key-minimum-64-characters-for-development-only
+      - JWT_REFRESH_SECRET=dev-refresh-secret-key-minimum-64-characters-for-development-only
+      - JWT_EXPIRY=15m
+      - JWT_REFRESH_EXPIRY=7d
     depends_on:
       postgres:
         condition: service_healthy
       redis:
         condition: service_healthy
     volumes:
-      - ./server/src:/app/src
-    networks:
-      - medimitra-network
-    restart: unless-stopped
+      - ./server:/app
+      - /app/node_modules
 
   client:
-    build:
-      context: ./client
-      dockerfile: Dockerfile
-    container_name: medimitra-client
+    build: ./client
     ports:
-      - "3000:80"
+      - "3000:3000"
     environment:
-      VITE_API_BASE_URL: http://localhost:5000/api
+      - VITE_API_BASE_URL=http://localhost:5000/api
     depends_on:
       - server
-    networks:
-      - medimitra-network
-    restart: unless-stopped
+    volumes:
+      - ./client:/app
+      - /app/node_modules
 
 volumes:
   postgres_data:
   redis_data:
-
-networks:
-  medimitra-network:
-    driver: bridge

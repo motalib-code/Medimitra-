@@ -1,7 +1,7 @@
 import { api } from './api';
 
 export const chatService = {
-  sendMessage: (message: string, sessionId: string) =>
+  sendMessage: (sessionId: string, message: string) =>
     api.post<any>('/chat/message', { message, sessionId }),
   getChatHistory: (sessionId: string) =>
     api.get<any>(`/chat/history/${sessionId}`),
