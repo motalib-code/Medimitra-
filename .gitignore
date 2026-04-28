@@ -1,0 +1,98 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build outputs
+dist/
+build/
+out/
+.next/
+coverage/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+
+# Server specific
+server/dist/
+server/logs/
+*.log
+
+# Client specific
+client/dist/
+client/.cache/
+
+# Database
+*.sql
+database.sqlite
+database.sqlite-journal
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# Git
+.git/
+.github/
+
+# Backups
+*.bak
+*.backup
+*~
+
+# Node
+.npm
+.node_repl_history
+
+# Testing
+.nyc_output/
+*.lcov
+
+# PM2
+ecosystem-pm2.config.js
+
+# Misc
+.cache
+.parcel-cache
+.env.*.local
+*.pem
+*.key
+*.crt
+
+# Yarn
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
